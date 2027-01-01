@@ -7,6 +7,7 @@ const loadMoreBtn = document.querySelector('.load-more');
 
 const lightbox = GLightbox({
   selector: '.gallery-link',
+  loop: true,
 });
 
 export function createGallery(images) {
@@ -21,7 +22,7 @@ export function createGallery(images) {
         comments,
         downloads,
       }) => `<li class="gallery-item">
-  <a class="gallery-link" href="${largeImageURL}">
+  <a class="gallery-link" href="${largeImageURL}" data-description="${tags}">
     <img class="gallery-image" src="${webformatURL}" alt="${tags}" />
   </a>
   <ul class="info">
